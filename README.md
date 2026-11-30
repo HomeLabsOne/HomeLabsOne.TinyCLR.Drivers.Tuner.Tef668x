@@ -1,9 +1,9 @@
-# ?? HomeLabsOne.TinyCLR.Drivers.Tuner.Tef668x
+ï»¿# ğŸ“» HomeLabsOne.TinyCLR.Drivers.Tuner.Tef668x
 
 A full-featured automotive DSP FM tuner for TinyCLR (.NET Embedded)
 
 The **TEF6686** is a modern automotive FM DSP tuner, such as those used in high-end car stereos.  
-This project brings the chip **natively** into the **TinyCLR world** for the first time, enabling professional-grade FM radio reception—directly from .NET code.
+This project brings the chip **natively** into the **TinyCLR world** for the first time, enabling professional-grade FM radio receptionâ€”directly from .NET code.
 
 The driver implements the complete DSP pipeline of the TEF6686:
 
@@ -21,15 +21,15 @@ The result is a **true TinyCLR tuner** that is technically far superior to typic
 
 ---
 
-## ?? Features
+## ğŸš€ Features
 
-### ? FM Tuning
+### âœ” FM Tuning
 - Frequency selection in 10-kHz steps  
 - Stable PLL lock  
 - Automatic IF correction  
 - Pilot detection (stereo flag)
 
-### ? DSP Status
+### âœ” DSP Status
 The driver provides all relevant DSP parameters:
 
 - `softmute`  
@@ -41,9 +41,9 @@ The driver provides all relevant DSP parameters:
 - `stereoProcessingActive`  
 - `stHiBlendActive`
 
-This allows for a complete **audio quality display**—just like in a car.
+This allows for a complete **audio quality display**â€”just like in a car.
 
-### ? RDS Status
+### âœ” RDS Status
 - RDS available  
 - RDS loss  
 - RDS data present  
@@ -51,9 +51,9 @@ This allows for a complete **audio quality display**—just like in a car.
 
 (Full RDS decoding will follow later.)
 
-### ? RDS IRQ + Buffer Pipeline
+### âœ” RDS IRQ + Buffer Pipeline
 - GPIO IRQ (`rdsPin`) triggers on DAVN edge changes  
-- IRQ handler only timestamps + schedules work (no I²C in callback)  
+- IRQ handler only timestamps + schedules work (no IÂ²C in callback)  
 - RDS worker thread reads `Get_RDS_Status` / `Get_RDS_Data` and pushes frames into a bounded FIFO  
 - Application/display thread consumes frames via `TryDequeueRdsFrame(out Device.RdsFrame frame)`
 
@@ -65,32 +65,32 @@ Flow summary:
 
 Note: RDS watchdog is opt-in and **disabled by default** to avoid audio artifacts from periodic polling.
 
-### ? Signal Quality
+### âœ” Signal Quality
 - Stereo available  
 - Digital radio available (DAB/DRM flag)  
 - Multipath indicators  
 - Noise floor tracking
 
-### ? TinyCLR-optimized
-- I²C-based driver  
+### âœ” TinyCLR-optimized
+- IÂ²C-based driver  
 - No unsafe operations  
 - No external dependencies  
 - Fully compatible with SITCore boards
 
 ---
 
-## ?? Architecture
+## ğŸ”§ Architecture
 
 The TEF6686 provides **analog audio output** directly from the DSP.  
 In a multipath receiver, it is combined with other sources via an analog switch such as the **ADG888**.
 
 Example Setup:  
-TEF6686 ? analog out ? ADG888 ? vintage tuner audio path  
-VS1053B ? analog out ? ADG888 ? vintage tuner audio path
+TEF6686 â†’ analog out â†’ ADG888 â†’ vintage tuner audio path  
+VS1053B â†’ analog out â†’ ADG888 â†’ vintage tuner audio path
 
 ---
 
-## ?? Example: Reading FM Status
+## ğŸ“˜ Example: Reading FM Status
 
 ```csharp
 var tuner = new Tef668x(i2cController);
@@ -99,12 +99,12 @@ tuner.Tune(91_200); // 91.20 MHz
 
 var status = tuner.GetFmStatus();
 
-Debug.WriteLine($“FM tuned/raw: {status.TunedRaw:X4}”);
-Debug.WriteLine($“RDS available: {status.RdsAvailable}”);
-Debug.WriteLine($“Stereo: {status.StereoAvailable}”);
-Debug.WriteLine($“Softmute: {status.Processing.Softmute}”);
-Debug.WriteLine($“Highcut: {status.Processing.Highcut}”);
-Debug.WriteLine($“Stereo blend: {status.Processing.StereoBlend}”);
+Debug.WriteLine($â€œFM tuned/raw: {status.TunedRaw:X4}â€);
+Debug.WriteLine($â€œRDS available: {status.RdsAvailable}â€);
+Debug.WriteLine($â€œStereo: {status.StereoAvailable}â€);
+Debug.WriteLine($â€œSoftmute: {status.Processing.Softmute}â€);
+Debug.WriteLine($â€œHighcut: {status.Processing.Highcut}â€);
+Debug.WriteLine($â€œStereo blend: {status.Processing.StereoBlend}â€);
 ```
 FM frequency: 91.20 MHz  
 FM status tuned/raw: 0x03E8  
@@ -126,11 +126,11 @@ These values indicate:
 - full stereo width
 - RDS synchronization
 
-This means the TEF6686 operates at an automotive level—even with a simple whip antenna.
+This means the TEF6686 operates at an automotive levelâ€”even with a simple whip antenna.
 
 ---
 
-## ?? Why the TEF6686?
+## ğŸ† Why the TEF6686?
 - Other FM chips (Si47xx, RDA5807, BK1080, QN8035) provide:
   - barely any DSP telemetry
   - primitive stereo flags
@@ -145,11 +145,11 @@ This means the TEF6686 operates at an automotive level—even with a simple whip a
   - stable stereo matrix
   - RDS synchronization
   - automotive-grade quality
-That’s why this project is the first true TinyCLR tuner.
+Thatâ€™s why this project is the first true TinyCLR tuner.
 
 ---
 
-## ?? Roadmap
+## ğŸ›  Roadmap
 [ ] Complete RDS decoder (PS, RT, PTY, PI, AF)  
 [ ] Stereo width visualizer  
 [ ] Multipath indicator  
