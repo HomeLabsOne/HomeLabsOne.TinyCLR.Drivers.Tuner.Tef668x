@@ -3,6 +3,9 @@
     <File Path="docs/TEF668X - User Manual.pdf" />
     <File Path="docs/TEF668X - User Manual.txt" />
   </Folder>
+  <Folder Name="/Drivers/">
+    <Project Path="../../Expander/HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23017/HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23017.csproj" Id="cef6ff1a-2573-d219-abbb-d85b5baabe36" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="license.txt" />
     <File Path="README.md" />

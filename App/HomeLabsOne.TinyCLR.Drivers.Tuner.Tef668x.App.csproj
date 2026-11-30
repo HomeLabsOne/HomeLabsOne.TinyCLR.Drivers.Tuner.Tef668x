@@ -45,6 +45,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Expander\HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23017\HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23017.csproj">
+      <Project>{CEF6FF1A-2573-D219-ABBB-D85B5BAABE36}</Project>
+      <Name>HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23017</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HomeLabsOne.TinyCLR.Drivers.Tuner.Tef668x.csproj">
       <Project>{7E80314F-601D-4F37-BC5A-457A18EFB985}</Project>
       <Name>HomeLabsOne.TinyCLR.Drivers.Tuner.Tef668x</Name>
