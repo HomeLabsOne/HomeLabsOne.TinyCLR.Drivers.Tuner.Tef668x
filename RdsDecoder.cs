@@ -241,27 +241,38 @@ namespace HomeLabsOne.TinyCLR.Drivers.Tuner
 			}
 
 			/// <summary>
-			/// Converts a raw RDS character byte to a Unicode character using the station text mapping used by common EU broadcasters.
+			/// Converts a raw RDS character byte from the EBU Latin repertoire to Unicode.
 			/// </summary>
-			/// <remarks>
-			/// This adds explicit mappings for German umlauts and sharp-s so PS/RT display text is readable on the VFD.
-			/// </remarks>
+			/// <remarks>Control bytes remain unchanged for RadioText termination and subsequent sanitization.</remarks>
 			/// <param name="value">Raw 8-bit RDS character code.</param>
 			/// <returns>Mapped Unicode character.</returns>
 			private static char DecodeRdsChar( byte value )
 			{
+				if( value >= 0x80 && value < 0xFF )
+					return RdsExtendedCharacters[ value - 0x80 ];
+
 				switch( value )
 				{
-					case 0x5B: return 'Ä';
-					case 0x5C: return 'Ö';
-					case 0x5D: return 'Ü';
-					case 0x7B: return 'ä';
-					case 0x7C: return 'ö';
-					case 0x7D: return 'ü';
-					case 0x7E: return 'ß';
+					case 0x24: return '\u00A4';
+					case 0x5E: return '\u2015';
+					case 0x60: return '\u2016';
+					case 0x7E: return '\u00AF';
+					case 0x7F:
+					case 0xFF: return ' ';
 					default: return ( char )value;
 				}
 			}
+
+			// RDS complete EBU Latin repertoire, EN 50067 Annex E (0x80-0xFE).
+			private const string RdsExtendedCharacters =
+				"\u00E1\u00E0\u00E9\u00E8\u00ED\u00EC\u00F3\u00F2\u00FA\u00F9\u00D1\u00C7\u015E\u00DF\u00A1\u0132" +
+				"\u00E2\u00E4\u00EA\u00EB\u00EE\u00EF\u00F4\u00F6\u00FB\u00FC\u00F1\u00E7\u015F\u011F\u0131\u0133" +
+				"\u00AA\u03B1\u00A9\u2030\u011E\u011B\u0148\u0151\u03C0\u20AC\u00A3\u0024\u2190\u2191\u2192\u2193" +
+				"\u00BA\u00B9\u00B2\u00B3\u00B1\u0130\u0144\u0171\u00B5\u00BF\u00F7\u00B0\u00BC\u00BD\u00BE\u00A7" +
+				"\u00C1\u00C0\u00C9\u00C8\u00CD\u00CC\u00D3\u00D2\u00DA\u00D9\u0158\u010C\u0160\u017D\u00D0\u013F" +
+				"\u00C2\u00C4\u00CA\u00CB\u00CE\u00CF\u00D4\u00D6\u00DB\u00DC\u0159\u010D\u0161\u017E\u0111\u0140" +
+				"\u00C3\u00C5\u00C6\u0152\u0177\u00DD\u00D5\u00D8\u00DE\u014A\u0154\u0106\u015A\u0179\u0166\u00F0" +
+				"\u00E3\u00E5\u00E6\u0153\u0175\u00FD\u00F5\u00F8\u00FE\u014B\u0155\u0107\u015B\u017A\u0167";
 
 			/// <summary>
 			/// Ensures the current RadioText message context matches the supplied version and A/B flag, and reinitializes
@@ -449,23 +460,10 @@ namespace HomeLabsOne.TinyCLR.Drivers.Tuner
 				return new string( chars );
 			}
 
-			/// <summary>
-			/// Sanitizes an RDS character by replacing null, control, and non-ASCII printable characters with a space.
-			/// </summary>
-			/// <param name="c">The character to sanitize.</param>
-			/// <returns>A space character if the input is null, below 0x20, or above 0x7E; otherwise, the original character.</returns>
+			/// <summary>Replaces control characters with spaces while preserving decoded RDS characters.</summary>
 			private static char SanitizeRdsChar( char c )
 			{
-				if( c == '\0' )
-					return ' ';
-
-				if( c >= 0x20 && c <= 0x7E )
-					return c;
-
-				if( c >= 0xA0 && c <= 0xFF )
-					return c;
-
-				return ' ';
+				return c < 0x20 || ( c >= 0x7F && c < 0xA0 ) ? ' ' : c;
 			}
 
 			/// <summary>

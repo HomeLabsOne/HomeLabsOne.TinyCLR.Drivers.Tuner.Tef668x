@@ -49,7 +49,7 @@ This allows for a complete **audio quality display**—just like in a car.
 - RDS data present  
 - RDS synchronization
 
-(Full RDS decoding will follow later.)
+The RDS decoder converts the EBU Latin character repertoire (EN 50067 Annex E) to Unicode for program service names and RadioText. Individual displays still need a font or character set covering the resulting characters.
 
 ### ✔ RDS IRQ + Buffer Pipeline
 - GPIO IRQ (`rdsPin`) triggers on DAVN edge changes  
