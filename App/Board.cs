@@ -148,7 +148,7 @@ namespace HomeLabsOne.TinyCLR.Drivers.Tuner
 			var intPin = gpioController.OpenPin( ControllerPin.V1INTA );
 			intPin.SetDriveMode( GpioPinDriveMode.InputPullUp );
 
-			var mcp23017 = new Mcp23017( mcpDevice, interruptPin: intPin );
+			var mcp23017 = new Mcp23x17( mcpDevice, interruptPin: intPin );
 
 			GpioPin v2OutputEnable = mcp23017.OpenPin( ExpanderPin.V2OutputEnable );
 			v2OutputEnable.SetDriveMode( GpioPinDriveMode.Output );
