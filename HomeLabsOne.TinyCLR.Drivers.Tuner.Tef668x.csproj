@@ -63,12 +63,6 @@
       <HintPath>packages\GHIElectronics.TinyCLR.Devices.I2c.3.0.4.1000\lib\net48\System.Device.I2c.dll</HintPath>
     </Reference>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\Expander\HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23x17\HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23x17.csproj">
-      <Project>{CEF6FF1A-2573-D219-ABBB-D85B5BAABE36}</Project>
-      <Name>HomeLabsOne.TinyCLR.Drivers.Expander.Mcp23x17</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
